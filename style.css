@@ -1,0 +1,426 @@
+:is(#st-character-avatar-gallery, #cag-popup-portal) {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    margin-inline-start: 3px;
+    z-index: 120;
+    font: inherit;
+    color: var(--SmartThemeBodyColor, inherit);
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal).cag-no-character {
+    display: none !important;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    opacity: .78;
+    cursor: pointer;
+    font-size: 17px;
+    transition: background .15s ease, opacity .15s ease;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-trigger:hover,
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-trigger[aria-expanded="true"] {
+    opacity: 1;
+    background: var(--SmartThemeQuoteColor, rgba(255,255,255,.10));
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-trigger:disabled {
+    opacity: .4;
+    cursor: wait;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-popup {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 10px);
+    width: 258px;
+    max-width: min(258px, calc(100vw - 20px));
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255,255,255,.16));
+    border-radius: 13px;
+    background: var(--SmartThemeBlurTintColor, #202126);
+    color: var(--SmartThemeBodyColor, #eee);
+    box-shadow: 0 8px 28px rgba(0,0,0,.38);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-popup[hidden] {
+    display: none !important;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-header,
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-header {
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-title {
+    font-weight: 600;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-count {
+    opacity: .7;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-preview-wrap {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) 30px;
+    align-items: center;
+    justify-items: center;
+    gap: 7px;
+    min-height: 132px;
+    margin-bottom: 12px;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-preview {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 142px;
+    max-height: 142px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: rgba(0,0,0,.12);
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-nav,
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255,255,255,.14));
+    border-radius: 8px;
+    background: rgba(255,255,255,.035);
+    color: inherit;
+    cursor: pointer;
+    transition: background .15s ease, opacity .15s ease;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-nav {
+    width: 29px;
+    height: 32px;
+    padding: 0;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-action {
+    min-height: 32px;
+    padding: 0 9px;
+    font: inherit;
+    font-size: 11px;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-nav:hover:not(:disabled),
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-action:hover:not(:disabled) {
+    background: var(--SmartThemeQuoteColor, rgba(255,255,255,.12));
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-footnote {
+    margin-top: 9px;
+    text-align: center;
+    font-size: 10px;
+    opacity: .58;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal).cag-busy .cag-preview {
+    opacity: .55;
+}
+
+@media (max-width: 600px) {
+    :is(#st-character-avatar-gallery, #cag-popup-portal) .cag-popup {
+        right: 0;
+        width: min(258px, calc(100vw - 16px));
+    }
+}
+
+
+/* v2.6: the slot manager is a second view INSIDE the existing popup.
+   It never opens on hover and cannot overlap the compact gallery popup. */
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-main-view[hidden],
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-manager-view[hidden] {
+    display: none !important;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-open-manager,
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-back-to-gallery {
+    width: 100%;
+    margin-top: 9px;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-manager-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-manager-count {
+    font-size: 11px;
+    font-weight: 400;
+    opacity: .7;
+    font-variant-numeric: tabular-nums;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-slot-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-slot {
+    position: relative;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255,255,255,.16));
+    border-radius: 8px;
+    overflow: hidden;
+    background: rgba(0,0,0,.13);
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-slot.is-active {
+    outline: 2px solid var(--SmartThemeQuoteColor, #d99a37);
+    outline-offset: 1px;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-slot-select,
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-slot-empty-button {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 3px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-slot-select img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-slot-label {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    left: 2px;
+    overflow: hidden;
+    padding: 2px 3px;
+    border-radius: 4px;
+    background: rgba(0,0,0,.68);
+    color: #fff;
+    font-size: 9px;
+    line-height: 1.2;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-slot-active {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    padding: 2px 4px;
+    border-radius: 4px;
+    background: rgba(22,145,82,.92);
+    color: #fff;
+    font-size: 8px;
+    line-height: 1.2;
+    pointer-events: none;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-slot-delete {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    display: flex;
+    width: 19px;
+    height: 19px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0,0,0,.78);
+    color: #fff;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-slot-delete:hover {
+    background: #a83232;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-slot-empty-button {
+    color: var(--SmartThemeBodyColor, #eee);
+    opacity: .65;
+    font-size: 10px;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-slot-empty-button i {
+    font-size: 17px;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-slot-empty-button:hover {
+    background: rgba(255,255,255,.08);
+    opacity: 1;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-slot button:disabled {
+    opacity: .35;
+    cursor: wait;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-manager-view .cag-footnote {
+    margin-top: 8px;
+}
+
+
+/* v2.7: popup visibility is a strict on/off state.
+   Disable theme/global fade, transform, and transition effects on this widget. */
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-popup,
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-popup * {
+    animation: none !important;
+    transition: none !important;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-popup {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    filter: none !important;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-popup[hidden] {
+    display: none !important;
+    opacity: 1 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-popup:not([hidden]) {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+
+/* v2.8: Moonlit Echoes can expose a translucent blur-tint variable.
+   Use an opaque popup surface so chat content cannot show through it. */
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-popup,
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-popup:not([hidden]) {
+    background: #202126 !important;
+    background-color: #202126 !important;
+    background-image: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    mix-blend-mode: normal !important;
+    isolation: isolate !important;
+}
+
+/* Prevent inherited pseudo-element overlays from making the panel translucent. */
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-popup::before,
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-popup::after {
+    opacity: 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+
+/* v2.9: reassert an opaque popup after avatar swaps/theme DOM refreshes. */
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-popup,
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-popup[aria-hidden="false"] {
+    background: rgb(35, 35, 38) !important;
+    background-color: rgb(35, 35, 38) !important;
+    background-image: none !important;
+    opacity: 1 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    filter: none !important;
+    isolation: isolate !important;
+    z-index: 10000 !important;
+    mix-blend-mode: normal !important;
+}
+
+
+/* v2.10: popup portal lives under <body>, outside theme/composer opacity stacks. */
+#cag-popup-portal {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2147483000 !important;
+    pointer-events: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    isolation: isolate !important;
+}
+#cag-popup-portal .cag-popup {
+    pointer-events: auto !important;
+    opacity: 1 !important;
+    background: rgb(35, 35, 38) !important;
+    background-color: rgb(35, 35, 38) !important;
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+}
+
+
+/* v3.0: smoother image navigation without animating the popup itself. */
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-preview {
+    transition: opacity 110ms ease-out;
+    will-change: opacity;
+}
+
+:is(#st-character-avatar-gallery, #cag-popup-portal) .cag-preview.cag-loading {
+    opacity: .72;
+}

@@ -1,0 +1,11 @@
+{
+  "display_name": "Character Avatar Gallery",
+  "loading_order": 45,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "ChatGPT",
+  "version": "3.0.0",
+  "homePage": "https://github.com/"
+}
