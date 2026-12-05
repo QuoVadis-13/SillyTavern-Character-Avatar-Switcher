@@ -45,14 +45,13 @@ The gallery supports up to 8 slots, including the original avatar.
 Why use it?
 
 This extension is useful when you roleplay with a character who has
-different outfits, expressions, forms, or appearances. You can change
+different outfits, expressions, forms, or appearances and you don't necessarily want to use the character expression system native with base sillytavern. You can change
 the character’s displayed portrait on the fly without maintaining
 multiple copies of the character card.
 
 Installation
 
-Installation instructions will be added here alongside the release
-package.
+Copy https://github.com/QuoVadis-13/SillyTavern-Character-Avatar-Switcher and paste it in the "Install extension" section of Sillytavern extension tab.
 
 Screenshots
 
