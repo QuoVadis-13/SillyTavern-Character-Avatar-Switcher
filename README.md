@@ -1,0 +1,1 @@
+# SillyTavern-Character-Avatar-Switcher
